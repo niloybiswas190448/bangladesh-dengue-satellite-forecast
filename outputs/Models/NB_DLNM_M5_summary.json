@@ -1,0 +1,18 @@
+{
+ "label": "M5 best-BIC DLNM (exp df 3, lag df 3)",
+ "vars": [
+  "Rainfall_mm",
+  "LST_C",
+  "NDVI",
+  "NDWI"
+ ],
+ "exp_df": 3,
+ "lag_df": 3,
+ "L": 4,
+ "alpha": 0.9834307158086736,
+ "logLik": -10380.014956725281,
+ "AIC": 20992.029913450562,
+ "BIC": 21686.58275311302,
+ "N": 2944,
+ "converged": true
+}

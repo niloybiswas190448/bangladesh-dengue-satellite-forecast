@@ -1,0 +1,17 @@
+{
+ "label": "M2 +NDVI",
+ "vars": [
+  "Rainfall_mm",
+  "LST_C",
+  "NDVI"
+ ],
+ "exp_df": 2,
+ "lag_df": 3,
+ "L": 4,
+ "alpha": 1.102269794044281,
+ "logLik": -10493.14215277643,
+ "AIC": 21182.28430555286,
+ "BIC": 21769.061704578042,
+ "N": 2944,
+ "converged": true
+}

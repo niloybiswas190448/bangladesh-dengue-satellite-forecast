@@ -1,0 +1,13 @@
+Month	Predicted_Cases	Lower_90	Upper_90	Year	Model	Type
+1	1081.0	497.6	5727.7	2027	Seasonal naive	model-generated forecast (not observed)
+2	409.0	188.3	2167.1	2027	Seasonal naive	model-generated forecast (not observed)
+3	353.0	162.5	1870.4	2027	Seasonal naive	model-generated forecast (not observed)
+4	640.0	294.6	3391.1	2027	Seasonal naive	model-generated forecast (not observed)
+5	714.0	319.8	3783.1	2027	Seasonal naive	model-generated forecast (not observed)
+6	2907.0	1301.8	15402.8	2027	Seasonal naive	model-generated forecast (not observed)
+7	9206.0	4122.7	48778.2	2027	Seasonal naive	model-generated forecast (not observed)
+8	20536.0	9196.7	108810.6	2027	Seasonal naive	model-generated forecast (not observed)
+9	15866.0	2374.7	57797.6	2027	Seasonal naive	model-generated forecast (not observed)
+10	22520.0	3370.6	82037.1	2027	Seasonal naive	model-generated forecast (not observed)
+11	24540.0	3672.9	89395.7	2027	Seasonal naive	model-generated forecast (not observed)
+12	8459.0	1266.1	30814.9	2027	Seasonal naive	model-generated forecast (not observed)

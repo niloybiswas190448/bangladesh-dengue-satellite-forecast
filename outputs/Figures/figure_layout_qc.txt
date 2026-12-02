@@ -1,0 +1,22 @@
+figure	text_objects	overlapping_text_pairs	examples
+Fig1_research_framework	9	0	
+FigS1_data_coverage_missingness	92	0	
+Fig3_dengue_temporal_dynamics	64	0	
+Fig5_environmental_characteristics	93	0	
+Fig6_correlation_and_lag_structure	122	0	
+Fig2_Fig4_study_area_and_spatial_distribution	15	0	
+Fig7_distributed_lag_associations	111	0	
+FigS3_model_comparison_NDVI_NDWI	45	0	
+Fig7b_heterogeneity_by_district_class	64	0	
+FigS2_residual_diagnostics	38	0	
+FigS6_model_interpretation_shap	38	0	
+FigS4_short_horizon_forecasting_performance	132	0	
+FigS5_short_horizon_forecast_intervals	58	0	
+Fig5b_lag_response_fingerprint	64	0	
+Fig8_hotspot_classification_and_transitions	71	0	
+Fig9_rolling_origin_forecasting_performance	56	0	
+Fig10_forecast_2027_monthly_with_intervals	67	0	
+Fig11_forecast_uncertainty_and_ranking_stability	56	0	
+Fig12_observed_vs_predicted_hotspots	45	0	
+Fig8b_hotspot_maps_historical_and_2027	22	0	
+Fig4b_burden_maps_2025_vs_2027_forecast	16	0	

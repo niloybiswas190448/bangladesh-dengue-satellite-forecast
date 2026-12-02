@@ -1,0 +1,5 @@
+Model,Origins,WAPE 1-4 mo,WAPE 5-8 mo,WAPE 9-12 mo,WAPE 13-16 mo,WAPE 5-16 mo
+Seasonal naive,Before Sep 2024,3.018,1.26,0.712,2.844,1.898
+Seasonal naive,From Sep 2024,0.633,0.588,0.61,0.761,0.635
+Seasonal mean,Before Sep 2024,0.644,0.484,0.727,0.864,0.678
+Seasonal mean,From Sep 2024,0.629,0.641,0.625,0.618,0.63

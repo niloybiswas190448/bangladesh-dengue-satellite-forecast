@@ -1,0 +1,732 @@
+Full printed output of the notebook, started 2026-11-14T06:44:26.431401
+Package versions: {"numpy": "2.5.4", "pandas": "3.0.6", "matplotlib": "3.11.2", "scipy": "1.18.1", "statsmodels.api": "0.15.0", "geopandas": "1.2.0", "libpysal": "4.15.1", "esda": "2.10.0", "xgboost": "3.4.1", "lightgbm": "4.7.0", "shap": "0.54.1", "tensorflow": "2.21.0"}
+Figure font: Caladea  (Cambria not installed; metric-compatible/academic serif fallback used for ALL figures)
+      sheet dimensions  rows  cols  merged_ranges                                                                                                                                                                       block_titles
+    Indices   A1:K6377  6377    11              0                                                                                                                                                                                   
+Dengue-2022    A1:N213   213    14              3                  Monthly admitted dengue patients by district - 2022 | Monthly released (discharged) dengue patients by district - 2022 | Monthly dengue deaths by district - 2022
+Dengue-2023    A1:N210   210    14              4                     Admitted – per reporting period (Admitted per month) | Deaths – per reporting period (deaths per month) | Released – per reporting period (Released per Month)
+Dengue-2024    A1:O206   206    15              6                                             Admitted – per month in 2024 | Deaths – per reporting period (deaths per month) | Released – per reporting period (Released per month)
+Dengue-2025    A1:O210   210    15              4     Admitted – per reporting period (Admitted per month) | Deaths – per reporting period (difference of cumulatives) | Released – per reporting period (difference of cumulatives)
+Dengue_2026    A1:I213   213     9              3 Admitted – per month (difference of month-end cumulatives) | Deaths – per month (difference of month-end cumulatives) | Released – per month (difference of month-end cumulatives)
+[extract] Dengue-2022: 64 reporting units x 12 months (2022-01 to 2022-12)
+[extract] Dengue-2023: 64 reporting units x 11 months (2023-01 to 2023-11)
+[extract] Dengue-2024: 64 reporting units x 12 months (2024-01 to 2024-12)
+[extract] Dengue-2025: 65 reporting units x 12 months (2025-01 to 2025-12)
+[extract] Dengue_2026: 64 reporting units x 8 months (2026-01 to 2026-08)
+[artefact] Dengue-2023!R5C14=274 (outside month columns; ignored)
+raw long records: 3,532; non-numeric/blank values: 0; negative values: 0
+[crosswalk] 66 reporting names -> 64 districts; 12 renamed
+[harmonise] Dhaka 2025: 12 district-months built from city + non-city rows
+[harmonise] partial reporting periods flagged: 2023-11 (to 25-Nov)
+[harmonise] unreported months inside the span (all districts): 2023-12 -> kept as NaN, not zero
+Reporting_Status
+complete         3456
+partial_month      64
+unreported         64
+Name: count, dtype: int64
+records                                      6016
+districts                                      64
+duplicate_district_months                       0
+date_mismatch_vs_year_month                     0
+first_month                               2019-01
+last_month                                2026-10
+population_density_values_per_district          1
+Rainfall_mm_out_of_range                        0
+Rainfall_mm_missing                            64
+LST_C_out_of_range                              0
+LST_C_missing                                 152
+NDVI_out_of_range                               0
+NDVI_missing                                   64
+NDWI_out_of_range                               0
+NDWI_missing                                    2
+NDBI_out_of_range                               0
+NDBI_missing                                    2
+
+Months with missing satellite/climate values:
+ Year  Month
+2020  6         1
+      7        26
+      8         2
+2021  6         6
+      7        28
+      8        10
+2022  6        12
+      7         2
+      8         2
+      9         1
+2023  7         5
+      8         4
+      9         3
+2024  7        25
+      8         1
+2025  7        22
+2026  7         2
+      10       64
+[env] LST missing in 152 district-months, all in months [np.int64(6), np.int64(7), np.int64(8), np.int64(9)] (monsoon cloud cover pattern); 2026-10 rainfall/NDVI are missing for all districts (no dengue outcome that month).
+             imputed  still_missing
+Rainfall_mm        0             64
+LST_C            152              0
+NDVI               0             64
+NDWI               2              0
+NDBI               2              0
+[env] causal climatology imputation applied (earlier years only); cells flagged *_imputed
+[figure QC] Fig1_research_framework: 0 overlapping text pair(s) after automatic layout repair
+                  source first_month last_month  districts
+   Environment (Indices)     2019-01    2026-10         64
+Dengue admitted patients     2022-01    2026-08         64
+[coverage] Dengue outcome sheets exist ONLY for 2022-01..2026-08; 2019-2021 have environment but NO dengue outcome. The proposed 2019-2025 panel cannot be built; 2019-2021 environment is used solely as lag history.
+[sample] primary inference panel: 2022-01..2025-12 with complete months only = 2,944 district-months (64 districts x 46 months; 2023-11 partial and 2023-12 unreported excluded).
+[sample] 2026 external period: Jan-Aug 2026 (512 district-months); Sep-Oct 2026 have environment but no dengue outcome.
+                                                       Item                                                                                        Value
+                      Dengue sheets parsed (admitted block)                                                                                            5
+                               Dengue raw records extracted                                                                                         3532
+                      Negative or non-numeric dengue values                                                                                            0
+Duplicate district-month dengue records after harmonisation                                                                                            0
+                       Districts in dengue sheets / Indices                                                                                      64 / 64
+                       Reporting names renamed by crosswalk                                                                                           12
+         Harmonised district-months (2022-01..2026-08 grid)                                                                                         3584
+                                          of which complete                                                                                         3456
+                          of which partial period (2023-11)                                                                                           64
+                    of which unreported (2023-12; kept NaN)                                                                                           64
+                      Genuine zero counts (complete months)                                                                                         1130
+         Environment records / duplicates / date mismatches                                                                                 6016 / 0 / 0
+         Env cells missing: rainfall, LST, NDVI, NDWI, NDBI                                                                            64, 152, 64, 2, 2
+Env cells imputed causally: rainfall, LST, NDVI, NDWI, NDBI                                                                              0, 152, 0, 2, 2
+                                         Population density static BBS-2022, 1 value/district; no area or time-varying population -> no incidence/offset
+                  Primary analysis sample (district-months)                                                                                         2944
+[figure QC] FigS1_data_coverage_missingness: 0 overlapping text pair(s) after automatic layout repair
+Class
+Other       35
+Endemic     16
+Emerging    13
+Emerging: ['Bhola', 'Brahamanbaria', 'Chandpur', 'Comilla', 'Jamalpur', 'Kishoreganj', 'Manikganj', 'Narsingdi', 'Nawabganj', 'Patuakhali', 'Shariatpur', 'Sirajganj', 'Tangail']
+Endemic : ['Barguna', 'Barisal', 'Chittagong', "Cox's Bazar", 'Dhaka', 'Faridpur', 'Gazipur', 'Jessore', 'Khulna', 'Kushtia', 'Madaripur', 'Mymensingh', 'Narayanganj', 'Pabna', 'Pirojpur', 'Rajshahi']
+[classes] endemic=16, emerging=13, other=35
+   District  total_admissions  months  mean_monthly  max_month  zero_months  adm_2022  adm_2024  adm_2025    Class  pop_density_km2  peak_month  share_of_total_pct
+      Dhaka          221634.0      54       4104.33    28821.0            0   39410.0   41369.0   32482.0  Endemic          9970.92          10               38.81
+ Chittagong           29057.0      54        538.09     3895.0            1    5317.0    4621.0    4729.0  Endemic          1921.42          10                5.09
+    Barisal           20855.0      54        386.20     3626.0            4    1501.0    2582.0    4053.0  Endemic          1002.69          10                3.65
+    Barguna           17017.0      54        315.13     1915.0            6     485.0    2398.0    9534.0  Endemic          1117.78          10                2.98
+  Manikganj           16033.0      54        296.91     4759.0           11     336.0    2518.0    2413.0 Emerging          1115.09          10                2.81
+     Khulna           14336.0      54        265.48     2426.0            8     930.0    4444.0    1196.0  Endemic           584.83          10                2.51
+    Gazipur           14119.0      54        261.46     1699.0           11     836.0    2096.0    4754.0  Endemic          2876.94          11                2.47
+ Patuakhali           14024.0      54        259.70     2430.0            9     293.0    1444.0    4593.0 Emerging           546.11           9                2.46
+Cox's Bazar           12208.0      54        226.07     1326.0            4    2069.0    3751.0    1705.0  Endemic          1261.90           9                2.14
+   Pirojpur           10872.0      54        201.33     1863.0            6     527.0    1085.0    1763.0  Endemic           939.87          10                1.90
+ Mymensingh           10690.0      54        197.96     1183.0            3     776.0    1700.0    3007.0  Endemic          1354.53          11                1.87
+    Comilla           10348.0      54        191.63     1484.0           10     364.0    1530.0    3000.0 Emerging          2014.27           9                1.81
+
+Concentration: top-5 districts = 53.3% of admissions; Gini = 0.67
+               count      mean       std      min       5%       50%       95%        max
+Dengue_Cases  2944.0   181.794  1084.809    0.000    0.000     6.000   705.250  28821.000
+Rainfall_mm   2944.0   192.851   207.026    0.000    0.916   154.141   571.928   1527.467
+LST_C         2944.0    27.749     3.179   19.633   21.748    28.398    32.197     37.072
+NDVI          2944.0     0.543     0.118    0.045    0.352     0.545     0.739      0.879
+NDWI          2944.0    -0.423     0.134   -0.761   -0.618    -0.442    -0.184      0.042
+NDBI          2944.0    -0.210     0.068   -0.420   -0.321    -0.210    -0.097      0.041
+Pop_Density   2944.0  1308.980  1301.955  105.787  395.366  1098.238  2219.223   9970.924
+Jan-Aug national admissions by year (comparable window):
+ Year
+2022      6181.0
+2023    122731.0
+2024     12839.0
+2025     31476.0
+2026     35846.0
+[figure QC] Fig3_dengue_temporal_dynamics: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig5_environmental_characteristics: 0 overlapping text pair(s) after automatic layout repair
+   variable  mean_Endemic  mean_Emerging  mean_Other   KW_H      p  p_holm
+Rainfall_mm      179.5799       183.1183    202.5336 1.1499 0.5627  1.0000
+      LST_C       28.0722        27.5901     27.6612 9.9050 0.0071  0.0353
+       NDVI        0.5397         0.5100      0.5569 5.8997 0.0523  0.1570
+       NDWI       -0.4224        -0.3847     -0.4367 8.0124 0.0182  0.0728
+       NDBI       -0.2097        -0.2126     -0.2095 0.3571 0.8365  1.0000
+Spearman (raw):
+              logY  Rainfall_mm  LST_C  NDVI  NDWI  NDBI
+logY         1.00         0.21  -0.08  0.11  0.09 -0.38
+Rainfall_mm  0.21         1.00   0.56  0.03  0.35 -0.35
+LST_C       -0.08         0.56   1.00  0.06  0.09  0.04
+NDVI         0.11         0.03   0.06  1.00 -0.77 -0.52
+NDWI         0.09         0.35   0.09 -0.77  1.00  0.23
+NDBI        -0.38        -0.35   0.04 -0.52  0.23  1.00 
+
+Spearman (district- and month-demeaned anomalies):
+              logY  Rainfall_mm  LST_C  NDVI  NDWI  NDBI
+logY         1.00         0.10  -0.16  0.01  0.03 -0.09
+Rainfall_mm  0.10         1.00  -0.18 -0.09  0.24 -0.16
+LST_C       -0.16        -0.18   1.00 -0.10 -0.14  0.34
+NDVI         0.01        -0.09  -0.10  1.00 -0.61 -0.34
+NDWI         0.03         0.24  -0.14 -0.61  1.00  0.37
+NDBI        -0.09        -0.16   0.34 -0.34  0.37  1.00
+[figure QC] Fig6_correlation_and_lag_structure: 0 overlapping text pair(s) after automatic layout repair
+   variable  VIF_raw  VIF_anomaly
+Rainfall_mm     2.02         1.16
+      LST_C     1.29         1.07
+       NDVI     4.32         1.76
+       NDWI     4.37         1.85
+       NDBI     1.64          NaN
+[spatial] boundaries: OK - user file /mnt/user-data/outputs/bangladesh_adm2_districts_gadm41_simplified.geojson
+[spatial] Global Moran's I (log total admissions, KNN-5) = 0.421, pseudo-p = 0.001
+[figure QC] Fig2_Fig4_study_area_and_spatial_distribution: 0 overlapping text pair(s) after automatic layout repair
+panel rows 2,944; districts 64; mean y 181.8; var/mean 6473
+Model 1 timing/convergence: 0.9s | method bfgs | converged True | k=92 | alpha=1.127 | LL=-10516.9 | Poisson Pearson dispersion=97
+ exposure_df  lag_df   k   logLik     AIC     BIC  converged  dBIC  dAIC
+           3       3 116 -10380.0 20992.0 21686.6       True   0.0   0.4
+           3       2 104 -10432.5 21073.0 21695.7       True   9.1  81.4
+           2       3 104 -10460.6 21129.2 21751.9       True  65.4 137.6
+           3       4 128 -10367.8 20991.6 21758.0       True  71.5   0.0
+           2       2  96 -10503.8 21199.6 21774.4       True  87.8 207.9
+           2       4 112 -10446.7 21117.4 21788.0       True 101.4 125.7
+           1       2  88 -10563.7 21303.5 21830.4       True 143.8 311.8
+           1       3  92 -10551.3 21286.6 21837.5       True 150.9 295.0
+           1       4  96 -10544.4 21280.9 21855.7       True 169.1 289.2
+[M5] best-supported specification by BIC: exposure df=3, lag df=3
+ Poisson Pearson chi2/df  NB alpha (M1)  LR Poisson vs NB  p (boundary, 0.5*chi2_1)  Poisson logLik  NB logLik
+                  97.219          1.127        167979.911                       0.0      -94506.841 -10516.885
+                                model                   variables    N  params   logLik     AIC     BIC  deviance  alpha  dAIC_vs_M1  dBIC_vs_M1  converged
+                     M0 controls only                    controls 2944      80 -10690.0 21540.0 22019.0    3045.6    1.3       322.2       250.4       True
+                          M1 rain+LST           Rainfall_mm+LST_C 2944      92 -10516.9 21217.8 21768.6    3013.8    1.1         0.0         0.0       True
+                             M2 +NDVI      Rainfall_mm+LST_C+NDVI 2944      98 -10493.1 21182.3 21769.1    3011.9    1.1       -35.5         0.4       True
+                             M3 +NDWI      Rainfall_mm+LST_C+NDWI 2944      98 -10478.2 21152.5 21739.2    3015.8    1.1       -65.3       -29.4       True
+                        M4 +NDVI+NDWI Rainfall_mm+LST_C+NDVI+NDWI 2944     104 -10460.6 21129.2 21751.9    3017.1    1.1       -88.5       -16.7       True
+M5 best-BIC DLNM (exp df 3, lag df 3) Rainfall_mm+LST_C+NDVI+NDWI 2944     116 -10380.0 20992.0 21686.6    3018.8    1.0      -225.7       -82.0       True
+                comparison       LR  df  p_LR_naive  Wald_cluster  Wald_df  p_Wald_cluster  p_Wald_holm
+        M2 vs M1: add NDVI  47.4856   6         0.0       24.5675        6          0.0004       0.0004
+        M3 vs M1: add NDWI  77.3100   6         0.0       67.8542        6          0.0000       0.0000
+   M4 vs M1: add NDVI+NDWI 112.5288  12         0.0      123.0131       12          0.0000       0.0000
+M4 vs M2: add NDWI to NDVI  65.0432   6         0.0       87.8146        6          0.0000       0.0000
+M4 vs M3: add NDVI to NDWI  35.2188   6         0.0       43.7041        6          0.0000       0.0000
+    M1 vs M0: add rain+LST 346.2027  12         0.0      259.4985       12          0.0000       0.0000
+                                          model  params    logLik       AIC       BIC  converged  NDVI Wald p NDVI cumulative IRR P90 vs median  NDWI Wald p NDWI cumulative IRR P90 vs median  dAIC_vs_best  dBIC_vs_best
+Poisson, distributed-lag (PPML, cluster-robust)     115 -80418.24 161066.48 161755.05       True         0.00                  0.60 (0.32-1.14)         0.00                  0.11 (0.04-0.29)     140074.45     140068.47
+    NB, no lags, linear current-month exposures      84 -10684.62  21537.24  22040.19       True         0.08                  1.16 (0.98-1.37)         0.03                  1.29 (1.03-1.61)        545.21        353.60
+    NB, no lags, spline current-month exposures      92 -10636.70  21457.40  22008.25       True         0.00                  1.03 (0.85-1.24)         0.03                  1.48 (1.13-1.94)        465.37        321.66
+                   NB distributed-lag (Model 5)     116 -10380.01  20992.03  21686.58       True         0.00                  0.65 (0.34-1.25)         0.00                  0.30 (0.12-0.78)          0.00          0.00
+exposure  Wald_chi2  df   p  p_holm
+Rainfall  143.23718   9 0.0     0.0
+     LST   92.12772   9 0.0     0.0
+    NDVI   45.65624   9 0.0     0.0
+    NDWI   90.49896   9 0.0     0.0
+exposure      contrast       x            lag    RR  CI_low  CI_high     p  p_holm_cumulative
+Rainfall P90 vs median 445.746 cumulative 0-4 0.218   0.096    0.494 0.000              0.002
+Rainfall P10 vs median   5.004 cumulative 0-4 0.090   0.027    0.307 0.000              0.001
+     LST P90 vs median  31.282 cumulative 0-4 2.638   1.630    4.270 0.000              0.001
+     LST P10 vs median  22.640 cumulative 0-4 5.321   1.785   15.864 0.003              0.014
+    NDVI P90 vs median   0.688 cumulative 0-4 0.653   0.340    1.253 0.200              0.400
+    NDVI P10 vs median   0.395 cumulative 0-4 1.884   0.981    3.618 0.057              0.171
+    NDWI P90 vs median  -0.242 cumulative 0-4 0.300   0.116    0.777 0.013              0.053
+    NDWI P10 vs median  -0.579 cumulative 0-4 1.316   0.578    2.996 0.513              0.513
+[figure QC] Fig7_distributed_lag_associations: 0 overlapping text pair(s) after automatic layout repair
+              fold model  n_test  mean_NB_deviance(scaled)  MAE(scaled)  RMSE(scaled)  WAPE(scaled)  calibration_slope(log mu)  MAE(unscaled)  year_scale_factor
+fold A (test 2024)    M0     768                    19.614      121.579      1098.291         0.923                      0.590        179.096              0.643
+fold A (test 2024)    M1     768                    34.562      141.071      1211.604         1.070                      0.541        236.269              0.546
+fold A (test 2024)    M2     768                    32.692      141.023      1070.663         1.070                      0.553        212.629              0.604
+fold A (test 2024)    M3     768                    26.665      134.181      1040.014         1.018                      0.573        186.301              0.679
+fold A (test 2024)    M4     768                    26.916      133.567      1047.472         1.014                      0.574        190.482              0.658
+fold A (test 2024)    M5     768                    21.590      121.934      1015.467         0.925                      0.598        146.182              0.815
+fold B (test 2025)    M0     768                     8.797      112.018       733.443         0.836                      0.622         84.139              2.100
+fold B (test 2025)    M1     768                    13.461      128.716       911.863         0.961                      0.588         90.172              2.425
+fold B (test 2025)    M2     768                    15.459      130.114       889.551         0.971                      0.581         91.539              2.475
+fold B (test 2025)    M3     768                    13.874      126.892       896.272         0.947                      0.587         92.041              2.323
+fold B (test 2025)    M4     768                    15.931      130.648       843.735         0.975                      0.571         94.004              2.350
+fold B (test 2025)    M5     768                    18.490      125.693       791.750         0.938                      0.579        101.072              3.222
+model  mean_deviance_improvement_vs_M1  CI_low  CI_high
+   M0                           9.8064  6.8236  13.0725
+   M2                          -0.0639 -1.3261   1.1169
+   M3                           3.7422  2.1915   5.9817
+   M4                           2.5883  0.9168   5.0144
+   M5                           3.9714  1.3753   7.0288
+[figure QC] FigS3_model_comparison_NDVI_NDWI: 0 overlapping text pair(s) after automatic layout repair
+                                                                          variant    N        AIC        BIC  Wald p NDVI  Wald p NDWI  Wald p NDVI+NDWI joint NDVI cum RR P90 vs med NDVI cum RR P10 vs med NDWI cum RR P90 vs med NDWI cum RR P10 vs med
+                                                                Primary (Model 5) 2944 20992.0299 21686.5828       0.0000       0.0000                  0.0000       0.65 (0.34-1.25)       1.88 (0.98-3.62)       0.30 (0.12-0.78)       1.32 (0.58-3.00)
+                                                                         Lags 0-2 2944 21221.6257 21844.3282       0.0002       0.0000                  0.0000       0.85 (0.58-1.23)       0.94 (0.64-1.36)       0.68 (0.36-1.29)       0.93 (0.52-1.66)
+                                                                         Lags 0-3 2944 21061.9445 21756.4973       0.0000       0.0000                  0.0000       0.67 (0.39-1.14)       1.35 (0.78-2.33)       0.35 (0.16-0.77)       1.50 (0.73-3.06)
+                                                                         Lags 0-6 2944 20946.2594 21640.8122       0.0000       0.0000                  0.0000       0.50 (0.20-1.27)       4.08 (1.73-9.59)       0.12 (0.05-0.32)       0.96 (0.38-2.38)
+                                             Linear trend instead of year effects 2944 21620.2947 22302.8725       0.0000       0.0000                  0.0000       0.15 (0.07-0.34)       1.17 (0.57-2.43)       0.13 (0.04-0.46)     10.68 (4.44-25.71)
+                                            Month-by-year (two-way) fixed effects 2944 20215.0993 21161.1281       0.0037       0.0015                  0.0006       1.53 (0.72-3.25)       1.38 (0.72-2.66)       0.91 (0.33-2.50)       0.75 (0.32-1.77)
+                                                            No year/trend control 2944 22161.3128 22837.9030       0.0000       0.0000                  0.0000       0.09 (0.04-0.21)       3.75 (1.78-7.88)       0.04 (0.01-0.14)     17.64 (6.93-44.89)
+                                            AR(1) adjusted (log1p admissions t-1) 2944 20487.0492 21193.5771       0.0000       0.0000                  0.0000       0.98 (0.57-1.68)       1.75 (1.08-2.84)       0.28 (0.15-0.54)       1.12 (0.62-2.02)
+                                                                  Excluding Dhaka 2898 20222.2949 20909.0491       0.0000       0.0000                  0.0000       0.63 (0.33-1.21)       1.71 (0.88-3.34)       0.27 (0.10-0.69)       1.49 (0.65-3.42)
+Excluding top-5 burden districts (Dhaka, Chittagong, Barisal, Barguna, Manikganj) 2714 18190.3711 18845.9570       0.0000       0.0000                  0.0000       0.57 (0.31-1.04)       1.46 (0.82-2.58)       0.26 (0.11-0.66)       1.98 (1.02-3.84)
+                                                     Excluding 2023 epidemic year 2304 15693.3639 16353.7401       0.0009       0.0000                  0.0001       1.97 (0.98-3.99)       1.15 (0.61-2.17)       0.76 (0.28-2.03)       0.54 (0.22-1.32)
+                                   Complete-case (no imputed value in lag window) 2602 17431.7733 18112.0014       0.0000       0.0000                  0.0000       0.78 (0.37-1.62)       1.90 (0.94-3.85)       0.37 (0.13-1.09)       1.31 (0.53-3.26)
+                     NDBI as lagged exposure (instead of contemporaneous control) 2944 20968.7268 21711.1798       0.0000       0.0000                  0.0000       0.75 (0.34-1.63)       1.86 (0.96-3.61)       0.25 (0.09-0.68)       1.28 (0.60-2.75)
+[robust] exposure-response magnitudes for NDVI/NDWI should be read across rows; see T08.
+exposure  Wald_equality_chi2  df  p_Wald_cluster  p_holm  LR_joint (naive)  LR_df  p_LR_naive
+    NDVI             33.6329  12          0.0008  0.0011           81.6513     24         0.0
+    NDWI             34.4582  12          0.0006  0.0011           81.6513     24         0.0
+[figure QC] Fig7b_heterogeneity_by_district_class: 0 overlapping text pair(s) after automatic layout repair
+ mean_DS_resid  sd_DS_resid  skew  excess_kurtosis  pearson_chi2_per_df  residual_lag1_autocorr
+        -0.029        1.011 0.155            0.623                1.227                   0.442
+ lag  autocorrelation  pairs
+   1            0.442   2816
+   2            0.185   2688
+   3            0.055   2560
+   4           -0.016   2432
+   5           -0.075   2304
+   6           -0.037   2176
+[spatial] Moran's I of district-mean Model 5 residuals = -0.080 (pseudo-p 0.179)
+[figure QC] FigS2_residual_diagnostics: 0 overlapping text pair(s) after automatic layout repair
+[forecast h=1] candidate rows 3,520; complete-case rows kept 2,368; dropped (missing lag/target/gap months or outside split) 1,152
+[forecast h=2] candidate rows 3,456; complete-case rows kept 2,304; dropped (missing lag/target/gap months or outside split) 1,152
+[forecast h=3] candidate rows 3,392; complete-case rows kept 2,304; dropped (missing lag/target/gap months or outside split) 1,088
+            1    2    3
+split                  
+train     832  768  768
+val       256  256  256
+test      768  768  768
+external  512  512  512
+[leakage test] features identical when all post-origin data are deleted (max |diff| = 0.0); PASSED
+[leakage test] chronological ordering of train < validation < test < external target months verified for all horizons
+tabular models fitted in 39s
+[eval] high-transmission target months (training-period national total >= median): [6, 7, 8, 9, 10]
+[LSTM] window 6, epochs 24, validation RMSE(log1p) 1.311, 103s
+[LSTM (climate only)] window 6, epochs 15, validation RMSE(log1p) 1.259, 62s
+[Transformer] window 12, epochs 10, validation RMSE(log1p) 1.176, 132s
+              model  window  val_RMSE_log1p  epochs_selected
+               LSTM       6          1.3109               24
+               LSTM      12          1.3148               25
+LSTM (climate only)       6          1.2588               15
+        Transformer       6          1.2740                2
+        Transformer      12          1.1761                2
+
+=== TEST 2025: WAPE ===
+ horizon                           1      2      3
+model                                            
+Seasonal naive                0.588  0.588  0.588
+Seasonal mean                 0.643  0.643  0.643
+NB regression                 1.365  2.774  2.593
+Ridge                         0.555  0.765  0.833
+Random forest                 0.494  0.624  0.788
+XGBoost                       0.537  0.934  0.612
+LSTM                          0.404  0.664  1.144
+Transformer                   0.396  0.810  1.308
+XGBoost (climate only)        0.542  0.945  0.820
+XGBoost (dengue only)         0.663  1.035  1.019
+Ridge (climate only)          0.575  0.896  0.846
+Ridge (dengue only)           0.517  0.759  0.831
+NB regression (climate only)  1.371  3.340  2.538
+LSTM (climate only)           0.456  0.757  1.037 
+--- MASE ---
+ horizon                           1      2      3
+model                                            
+Seasonal naive                0.228  0.228  0.228
+Seasonal mean                 0.249  0.249  0.249
+NB regression                 0.528  1.073  1.003
+Ridge                         0.215  0.296  0.322
+Random forest                 0.191  0.241  0.305
+XGBoost                       0.208  0.361  0.237
+LSTM                          0.156  0.257  0.443
+Transformer                   0.153  0.313  0.506
+XGBoost (climate only)        0.210  0.366  0.317
+XGBoost (dengue only)         0.256  0.400  0.394
+Ridge (climate only)          0.222  0.347  0.327
+Ridge (dengue only)           0.200  0.294  0.322
+NB regression (climate only)  0.531  1.292  0.982
+LSTM (climate only)           0.176  0.293  0.401 
+--- 90% PI coverage ---
+ horizon                           1      2      3
+model                                            
+Seasonal naive                0.962  0.962  0.962
+Seasonal mean                 0.798  0.798  0.798
+NB regression                 0.987  0.975  0.983
+Ridge                         0.984  0.984  0.962
+Random forest                 0.990  0.992  0.988
+XGBoost                       0.991  0.988  0.990
+LSTM                          0.948  0.957  0.964
+Transformer                   0.956  0.943  0.895
+XGBoost (climate only)        0.986  0.987  0.993
+XGBoost (dengue only)         0.967  0.986  0.987
+Ridge (climate only)          0.956  0.975  0.961
+Ridge (dengue only)           0.924  0.958  0.971
+NB regression (climate only)  0.964  0.954  0.978
+LSTM (climate only)           0.939  0.938  0.960
+
+=== EXTERNAL 2026 Jan-Aug: WAPE ===
+ horizon                           1      2      3
+model                                            
+Seasonal naive                0.767  0.767  0.767
+Seasonal mean                 0.602  0.602  0.602
+NB regression                 1.853  3.561  1.467
+Ridge                         0.525  0.692  0.769
+Random forest                 0.485  0.632  0.695
+XGBoost                       0.405  0.525  0.604
+LSTM                          0.467  0.870  1.016
+Transformer                   0.396  0.628  0.766
+XGBoost (climate only)        0.404  0.537  0.659
+XGBoost (dengue only)         0.415  0.465  0.588
+Ridge (climate only)          0.465  0.656  0.741
+Ridge (dengue only)           0.385  0.727  0.765
+NB regression (climate only)  1.141  1.970  1.350
+LSTM (climate only)           0.401  0.705  0.761 
+--- MASE ---
+ horizon                           1      2      3
+model                                            
+Seasonal naive                0.218  0.218  0.218
+Seasonal mean                 0.171  0.171  0.171
+NB regression                 0.527  1.014  0.418
+Ridge                         0.149  0.197  0.219
+Random forest                 0.138  0.180  0.198
+XGBoost                       0.115  0.149  0.172
+LSTM                          0.133  0.248  0.289
+Transformer                   0.113  0.179  0.218
+XGBoost (climate only)        0.115  0.153  0.188
+XGBoost (dengue only)         0.118  0.132  0.167
+Ridge (climate only)          0.132  0.187  0.211
+Ridge (dengue only)           0.110  0.207  0.218
+NB regression (climate only)  0.325  0.561  0.385
+LSTM (climate only)           0.114  0.201  0.217 
+--- 90% PI coverage ---
+ horizon                           1      2      3
+model                                            
+Seasonal naive                0.975  0.975  0.975
+Seasonal mean                 0.865  0.865  0.865
+NB regression                 0.914  0.943  0.992
+Ridge                         0.930  0.971  0.984
+Random forest                 0.971  0.994  0.994
+XGBoost                       0.965  0.998  0.996
+LSTM                          0.865  0.879  0.918
+Transformer                   0.918  0.939  0.938
+XGBoost (climate only)        0.957  0.992  0.994
+XGBoost (dengue only)         0.951  0.996  0.996
+Ridge (climate only)          0.902  0.973  0.988
+Ridge (dengue only)           0.896  0.961  0.984
+NB regression (climate only)  0.943  0.977  0.992
+LSTM (climate only)           0.895  0.916  0.934
+
+WAPE by class, h=1:
+ group           Emerging  Endemic  Other
+model                                   
+LSTM               0.451    0.367  0.552
+NB regression      1.450    1.337  1.375
+Random forest      0.477    0.473  0.668
+Ridge              0.604    0.506  0.777
+Seasonal mean      0.598    0.657  0.643
+Seasonal naive     0.527    0.586  0.731
+Transformer        0.435    0.359  0.564
+XGBoost            0.520    0.532  0.608
+
+WAPE by season, h=1:
+ group           high season  low season
+model                                  
+LSTM                  0.419       0.378
+NB regression         1.787       0.624
+Random forest         0.497       0.488
+Ridge                 0.509       0.634
+Seasonal mean         0.759       0.440
+Seasonal naive        0.654       0.472
+Transformer           0.413       0.367
+XGBoost               0.523       0.561
+                                        comparison    block  horizon  WAPE_difference  CI_low  CI_high  alt_better
+              XGBoost minus XGBoost (climate only)     test        1           -0.004  -0.029    0.014       False
+              XGBoost minus XGBoost (climate only)     test        2           -0.011  -0.059    0.053       False
+              XGBoost minus XGBoost (climate only)     test        3           -0.208  -0.418   -0.079        True
+              XGBoost minus XGBoost (climate only) external        1            0.002  -0.039    0.051       False
+              XGBoost minus XGBoost (climate only) external        2           -0.013  -0.088    0.071       False
+              XGBoost minus XGBoost (climate only) external        3           -0.055  -0.101   -0.017        True
+XGBoost (climate only) minus XGBoost (dengue only)     test        1           -0.121  -0.184   -0.032        True
+XGBoost (climate only) minus XGBoost (dengue only)     test        2           -0.089  -0.200    0.110       False
+XGBoost (climate only) minus XGBoost (dengue only)     test        3           -0.200  -0.373    0.030       False
+XGBoost (climate only) minus XGBoost (dengue only) external        1           -0.012  -0.058    0.044       False
+XGBoost (climate only) minus XGBoost (dengue only) external        2            0.072   0.022    0.110       False
+XGBoost (climate only) minus XGBoost (dengue only) external        3            0.071   0.026    0.134       False
+                  Ridge minus Ridge (climate only)     test        1           -0.020  -0.042    0.015       False
+                  Ridge minus Ridge (climate only)     test        2           -0.131  -0.345   -0.001        True
+                  Ridge minus Ridge (climate only)     test        3           -0.013  -0.020   -0.008        True
+                  Ridge minus Ridge (climate only) external        1            0.059  -0.033    0.179       False
+                  Ridge minus Ridge (climate only) external        2            0.036  -0.098    0.110       False
+                  Ridge minus Ridge (climate only) external        3            0.027   0.010    0.042       False
+  NB regression minus NB regression (climate only)     test        1           -0.006  -0.133    0.176       False
+  NB regression minus NB regression (climate only)     test        2           -0.565  -0.704   -0.335        True
+  NB regression minus NB regression (climate only)     test        3            0.055  -0.190    0.421       False
+  NB regression minus NB regression (climate only) external        1            0.712   0.508    0.960       False
+  NB regression minus NB regression (climate only) external        2            1.590   1.001    2.498       False
+  NB regression minus NB regression (climate only) external        3            0.117  -0.052    0.377       False
+                    LSTM minus LSTM (climate only)     test        1           -0.052  -0.068   -0.033        True
+                    LSTM minus LSTM (climate only)     test        2           -0.093  -0.122   -0.065        True
+                    LSTM minus LSTM (climate only)     test        3            0.106   0.041    0.172       False
+                    LSTM minus LSTM (climate only) external        1            0.067   0.030    0.134       False
+                    LSTM minus LSTM (climate only) external        2            0.165   0.056    0.368       False
+                    LSTM minus LSTM (climate only) external        3            0.255   0.098    0.527       False
+ horizon  WAPE_LODO  WAPE_standard_pooled  WAPE_seasonal_naive  WAPE_LODO_Endemic  WAPE_LODO_Emerging  WAPE_LODO_Other
+       1      0.522                 0.537                0.588              0.517               0.494            0.610
+       2      0.919                 0.934                0.588              0.754               1.207            1.435
+       3      0.793                 0.612                0.588              0.744               0.674            1.376
+LODO fits: 22s
+Dengue history    45.200001
+Calendar          23.400000
+Rainfall/LST      21.299999
+NDVI/NDWI/NDBI     7.900000
+Static density     2.300000
+[figure QC] FigS6_model_interpretation_shap: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] FigS4_short_horizon_forecasting_performance: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] FigS5_short_horizon_forecast_intervals: 0 overlapping text pair(s) after automatic layout repair
+Persistent high burden     9
+Emerging high burden       7
+Increasing burden         18
+Declining burden          21
+Stable / lower burden      9
+Agreement with primary classification across 18 threshold sets: median 88%, min 75%
+[leakage test] long-horizon features identical when all post-origin data are deleted (max |diff| = 1.8e-15, floating-point summation order only); PASSED
+long-horizon rows: 45,056; labelled & valid: 35,008
+rolling-origin backtest: 18 origins, 9 models, 160,128 predictions, 118s
+band                                        h1-4   h5-8  h9-12  h13-16
+model                                                                 
+LightGBM                                   2.733  2.337  0.742   3.010
+LightGBM + climatological env + satellite  2.402  1.899  0.668   3.095
+NB regression                              7.768  9.884  3.695  29.011
+Random forest                              2.601  1.761  0.768   2.235
+Seasonal mean                              0.635  0.575  0.640   0.754
+Seasonal naive                             1.558  0.871  0.625   1.909
+XGBoost                                    2.488  1.859  0.715   2.707
+XGBoost + climatological env               2.399  1.985  0.711   2.931
+XGBoost + climatological env + satellite   2.382  1.877  0.679   3.174
+band                                       h1-4  h13-16  h5-8  h9-12
+model                                                               
+LightGBM                                   0.80    0.72  0.79   0.93
+LightGBM + climatological env + satellite  0.83    0.81  0.79   0.93
+NB regression                              0.84    0.67  0.82   0.73
+Random forest                              0.80    0.93  0.83   0.90
+Seasonal mean                              0.89    0.94  0.88   0.90
+Seasonal naive                             0.86    0.98  0.89   0.88
+XGBoost                                    0.79    0.70  0.79   0.93
+XGBoost + climatological env               0.81    0.76  0.79   0.94
+XGBoost + climatological env + satellite   0.84    0.82  0.79   0.94
+                                    model          definition  precision  recall    F1  accuracy  spearman  kendall  national_ratio  origins
+                                 LightGBM A rank top-quartile      0.705   0.705 0.705     0.852     0.824    0.646           2.826       18
+LightGBM + climatological env + satellite A rank top-quartile      0.715   0.715 0.715     0.858     0.848    0.670           2.439       18
+                            NB regression A rank top-quartile      0.691   0.691 0.691     0.845     0.790    0.606           8.479       18
+                      Persistence ranking A rank top-quartile      0.747   0.747 0.747     0.873     0.844    0.667           0.314       18
+                            Random forest A rank top-quartile      0.646   0.646 0.646     0.823     0.759    0.578           2.482       18
+                            Seasonal mean A rank top-quartile      0.684   0.684 0.684     0.842     0.854    0.680           0.941       18
+                           Seasonal naive A rank top-quartile      0.764   0.764 0.764     0.882     0.851    0.685           1.506       18
+                                  XGBoost A rank top-quartile      0.712   0.712 0.712     0.856     0.819    0.642           2.509       18
+             XGBoost + climatological env A rank top-quartile      0.698   0.698 0.698     0.849     0.836    0.655           2.486       18
+ XGBoost + climatological env + satellite A rank top-quartile      0.712   0.712 0.712     0.856     0.845    0.664           2.380       18
+                                    model            definition  precision  recall    F1  accuracy  spearman  kendall  national_ratio  origins
+                                 LightGBM B share >= 2x uniform      0.920   0.440 0.577     0.944     0.824    0.646           2.826       18
+LightGBM + climatological env + satellite B share >= 2x uniform      0.839   0.422 0.533     0.937     0.848    0.670           2.439       18
+                            NB regression B share >= 2x uniform      0.758   0.467 0.568     0.938     0.790    0.606           8.479       18
+                      Persistence ranking B share >= 2x uniform      0.739   0.681 0.706     0.951     0.844    0.667           0.314       18
+                            Random forest B share >= 2x uniform      1.000   0.378 0.544     0.944     0.759    0.578           2.482       18
+                            Seasonal mean B share >= 2x uniform      0.981   0.389 0.551     0.944     0.854    0.680           0.941       18
+                           Seasonal naive B share >= 2x uniform      0.583   0.449 0.504     0.923     0.851    0.685           1.506       18
+                                  XGBoost B share >= 2x uniform      0.926   0.455 0.587     0.947     0.819    0.642           2.509       18
+             XGBoost + climatological env B share >= 2x uniform      0.799   0.456 0.550     0.936     0.836    0.655           2.486       18
+ XGBoost + climatological env + satellite B share >= 2x uniform      0.787   0.430 0.529     0.934     0.845    0.664           2.380       18
+                                           WAPE_h5_16     F1  spearman  eligible
+model                                                                           
+LightGBM                                        2.103  0.705     0.824     False
+LightGBM + climatological env + satellite       1.929  0.715     0.848     False
+NB regression                                  14.104  0.691     0.790     False
+Random forest                                   1.633  0.646     0.759     False
+Seasonal mean                                   0.649  0.684     0.854     False
+Seasonal naive                                  1.125  0.764     0.851      True
+XGBoost                                         1.805  0.712     0.819     False
+XGBoost + climatological env                    1.925  0.698     0.836     False
+XGBoost + climatological env + satellite        1.947  0.712     0.845     False
+[selection] model used for 2027 forecasts: Seasonal naive
+WAPE h5-16: all origins vs origins from 2024-09 (post-outbreak regime)
+                                            WAPE_h5_16  WAPE_h5_16_origins_from_2024-09
+model                                                                                 
+LightGBM                                        2.103                            0.751
+LightGBM + climatological env + satellite       1.929                            0.699
+NB regression                                  14.104                            3.147
+Random forest                                   1.633                            0.948
+Seasonal mean                                   0.649                            0.630
+Seasonal naive                                  1.125                            0.635
+XGBoost                                         1.805                            0.699
+XGBoost + climatological env                    1.925                            0.700
+XGBoost + climatological env + satellite        1.947                            0.679
+residual quantiles (log1p) by band:
+          0.05   0.50   0.95
+band                       
+h1-4   -2.996  0.000  2.364
+h5-8   -2.007  0.000  2.331
+h9-12  -1.609  0.000  2.197
+h13-16 -2.613  0.013  2.534
+2027 district-month forecasts: 768 rows, 64 districts, months [np.int32(1), np.int32(2), np.int32(3), np.int32(4), np.int32(5), np.int32(6), np.int32(7), np.int32(8), np.int32(9), np.int32(10), np.int32(11), np.int32(12)]
+ Month  Predicted_Cases  Lower_90  Upper_90  Year          Model                                    Type
+     1           1081.0     498.0    5728.0  2027 Seasonal naive model-generated forecast (not observed)
+     2            409.0     188.0    2167.0  2027 Seasonal naive model-generated forecast (not observed)
+     3            353.0     162.0    1870.0  2027 Seasonal naive model-generated forecast (not observed)
+     4            640.0     295.0    3391.0  2027 Seasonal naive model-generated forecast (not observed)
+     5            714.0     320.0    3783.0  2027 Seasonal naive model-generated forecast (not observed)
+     6           2907.0    1302.0   15403.0  2027 Seasonal naive model-generated forecast (not observed)
+     7           9206.0    4123.0   48778.0  2027 Seasonal naive model-generated forecast (not observed)
+     8          20536.0    9197.0  108811.0  2027 Seasonal naive model-generated forecast (not observed)
+     9          15866.0    2375.0   57798.0  2027 Seasonal naive model-generated forecast (not observed)
+    10          22520.0    3371.0   82037.0  2027 Seasonal naive model-generated forecast (not observed)
+    11          24540.0    3673.0   89396.0  2027 Seasonal naive model-generated forecast (not observed)
+    12           8459.0    1266.0   30815.0  2027 Seasonal naive model-generated forecast (not observed)
+Peak forecast month (national): 11
+band              h1-4   h5-8  h9-12  h13-16
+model                                       
+LightGBM         2.603  2.200  0.496   2.778
+NB regression    7.622  9.763  3.455  28.887
+National SARIMA  1.506  2.468  0.493   4.407
+Seasonal mean    0.349  0.302  0.339   0.410
+Seasonal naive   1.421  0.700  0.364   1.742
+XGBoost          2.344  1.707  0.482   2.565
+   District  Predicted_2027_total  Rank_point  Rank_lo5  Rank_hi95  P_top_quartile       Historical_Class    Forecast_2027_Class
+      Dhaka               33882.0           1       1.0        2.0            1.00 Persistent high burden Persistent high burden
+ Chittagong                5138.0           2       2.0       20.0            0.92 Persistent high burden Persistent high burden
+    Gazipur                4914.0           3       2.0       20.0            0.92 Persistent high burden Persistent high burden
+    Barguna                4473.0           4       2.0       22.0            0.91 Persistent high burden Persistent high burden
+ Mymensingh                4110.0           5       2.0       24.0            0.90 Persistent high burden Persistent high burden
+ Patuakhali                3912.0           6       2.0       25.0            0.90   Emerging high burden   Emerging high burden
+     Khulna                3846.0           7       2.0       26.0            0.89       Declining burden   Emerging high burden
+    Barisal                3272.0           8       2.0       29.0            0.86 Persistent high burden Persistent high burden
+    Comilla                2749.0           9       3.0       32.0            0.81   Emerging high burden   Emerging high burden
+   Pirojpur                2728.0          10       3.0       32.0            0.81 Persistent high burden Persistent high burden
+Narayanganj                2446.0          11       3.0       35.0            0.77 Persistent high burden Persistent high burden
+  Manikganj                2348.0          12       3.0       35.0            0.75   Emerging high burden   Emerging high burden
+Cox's Bazar                2071.0          13       3.0       37.0            0.66 Persistent high burden Persistent high burden
+  Jhalokati                1954.0          14       4.0       38.0            0.61      Increasing burden   Emerging high burden
+    Tangail                1608.0          15       5.0       43.0            0.44   Emerging high burden       Declining burden
+  Narsingdi                1532.0          16       5.0       44.0            0.39      Increasing burden  Stable / lower burden
+   Chandpur                1519.0          17       5.0       43.0            0.38   Emerging high burden  Stable / lower burden
+    Jessore                1416.0          18       5.0       45.0            0.34       Declining burden  Stable / lower burden
+Kishoreganj                1357.0          19       6.0       44.0            0.31   Emerging high burden  Stable / lower burden
+   Bagerhat                1313.0          20       6.0       45.0            0.28       Declining burden  Stable / lower burden
+
+2027 class counts:
+ Forecast_2027_Class
+Persistent high burden     9
+Emerging high burden       5
+Increasing burden          2
+Declining burden           1
+Stable / lower burden     47
+districts with a definitive rank (90% rank interval <= 5 places): 1 of 64
+         model  overlap_with_selected_top16  jaccard
+Seasonal naive                           16     1.00
+ Seasonal mean                           13     0.68
+       XGBoost                           14     0.78
+      LightGBM                           14     0.78
+ Random forest                           14     0.78
+[forecast] rows involving unreported/partial months (2023-11, 2023-12) are excluded from training; never zero-filled
+[forecast] population-standardised incidence NOT computed: the workbook has no district populations (only static density). Raw admissions (counts) are reported and labelled as such.
+[figure QC] Fig5b_lag_response_fingerprint: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig8_hotspot_classification_and_transitions: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig9_rolling_origin_forecasting_performance: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig10_forecast_2027_monthly_with_intervals: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig11_forecast_uncertainty_and_ranking_stability: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig12_observed_vs_predicted_hotspots: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig8b_hotspot_maps_historical_and_2027: 0 overlapping text pair(s) after automatic layout repair
+  Division  districts  mean_P_top_quartile  n_top_quartile_forecast  n_emerging  n_persistent  total_2027_forecast
+   Barisal          6                 0.70                        5           2             3              17253.0
+     Dhaka         13                 0.38                        4           1             3              51449.0
+Chittagong         11                 0.30                        3           1             2              15839.0
+Mymensingh          4                 0.24                        1           0             1               5655.0
+    Khulna         10                 0.16                        1           1             0               9362.0
+  Rajshahi          8                 0.10                        0           0             0               5415.0
+   Rangpur          8                 0.01                        0           0             0               1750.0
+    Sylhet          4                 0.00                        0           0             0                508.0
+[figure QC] Fig4b_burden_maps_2025_vs_2027_forecast: 0 overlapping text pair(s) after automatic layout repair
+DATA & DESIGN
+- Dengue outcome exists for 2022-01..2026-08 only; no 2019-2021 outcome. Primary panel: 2,944 district-months (2022-2025, complete months). 2026 Jan-Aug used only for external evaluation.
+- Outcome = hospital-admitted patients by reporting district (not population incidence); no denominators in workbook; Dhaka 2025 city+non-city rows were summed.
+
+STUDY 1 - EXPLANATORY (ecological, not causal)
+- M2 vs M1: add NDVI: in-sample LR chi2=47.5 (df 6); cluster-robust Wald p=0.00041 (Holm 0.00041).
+- M3 vs M1: add NDWI: in-sample LR chi2=77.3 (df 6); cluster-robust Wald p=1.1e-12 (Holm 3.4e-12).
+- M4 vs M1: add NDVI+NDWI: in-sample LR chi2=112.5 (df 12); cluster-robust Wald p=1.5e-20 (Holm 7.7e-20).
+- Information criteria vs M1 (negative = better): M2: dAIC -35, dBIC 0; M3: dAIC -65, dBIC -29; M4: dAIC -89, dBIC -17; M5: dAIC -226, dBIC -82.
+- Chronological out-of-sample NB-deviance gain vs M1 (positive = better; 95% CI): M0: 9.81 (6.82 to 13.07); M2: -0.06 (-1.33 to 1.12); M3: 3.74 (2.19 to 5.98); M4: 2.59 (0.92 to 5.01); M5: 3.97 (1.38 to 7.03).
+- Controls-only model M0 OUT-PERFORMS rain+LST (M1) out of sample: the flexible environmental DLNMs fit in-sample but do not generalise to the next year's district-month pattern.
+- Model 5 cumulative RR (0-4 months), vs median: NDVI P90 0.65 (0.34-1.25); NDVI P10 1.88 (0.98-3.62); NDWI P90 0.30 (0.12-0.78); NDWI P10 1.32 (0.58-3.00).
+- Robustness (T08): NDWI P90-vs-median cumulative RR ranges 0.04-0.91, NDVI 0.09-1.97 across 13 specifications; direction is not stable across temporal-control choices, so magnitudes should not be interpreted.
+- Class heterogeneity (exploratory, outcome-defined classes): equality Wald p = NDVI 0.000771, NDWI 0.000571.
+- Residual lag-1 autocorrelation in Model 5 = 0.44: lagged environment does not capture outbreak dynamics.
+
+STUDY 2 - FORECASTING (Scenario A, chronological)
+- 2025 test, h=1: best WAPE Transformer 0.40 | seasonal naive 0.59 | Transformer 0.40, LSTM 0.40
+- 2025 test, h=2: best WAPE Seasonal naive 0.59 | seasonal naive 0.59 | LSTM 0.66, Transformer 0.81
+- 2025 test, h=3: best WAPE Seasonal naive 0.59 | seasonal naive 0.59 | LSTM 1.14, Transformer 1.31
+- 2026 external, h=1: best WAPE Transformer 0.40 | seasonal naive 0.77 | Transformer 0.40, LSTM 0.47
+- 2026 external, h=2: best WAPE XGBoost 0.52 | seasonal naive 0.77 | Transformer 0.63, LSTM 0.87
+- 2026 external, h=3: best WAPE Seasonal mean 0.60 | seasonal naive 0.77 | Transformer 0.77, LSTM 1.02
+- Satellite features in XGBoost (WAPE difference vs climate-only; negative = satellite better; CI): test h1 -0.004 (-0.029,+0.014); test h2 -0.011 (-0.059,+0.053); test h3 -0.208 (-0.418,-0.079); exte h1 +0.002 (-0.039,+0.051); exte h2 -0.013 (-0.088,+0.071); exte h3 -0.055 (-0.101,-0.017).
+- Importance by feature group (XGBoost h=1): Dengue history 45%, Calendar 23%, Rainfall/LST 21%, NDVI/NDWI/NDBI 8%, Static density 2% (predictive, not causal).
+- Deep models are NOT declared superior: compare them with Random forest / XGBoost / seasonal baselines per horizon and block above; with ~800 training rows per horizon and two outbreak seasons, results for LSTM/Transformer are exploratory and unstable across horizons and blocks.
+
+COUNT-MODEL FAMILY (T07e)
+- Poisson, distributed-lag (PPML, cluster-robust): AIC 161066, BIC 161755, NDVI Wald p=6.5e-07, NDWI Wald p=2.2e-30
+- NB, no lags, linear current-month exposures: AIC 21537, BIC 22040, NDVI Wald p=0.077, NDWI Wald p=0.028
+- NB, no lags, spline current-month exposures: AIC 21457, BIC 22008, NDVI Wald p=0.00012, NDWI Wald p=0.03
+- NB distributed-lag (Model 5): AIC 20992, BIC 21687, NDVI Wald p=7e-07, NDWI Wald p=1.3e-15
+
+HOTSPOTS AND 2027 FORECAST (model-generated; no 2027 truth exists)
+- Historical classes (observed 2022/2025 shares): Persistent high burden 9, Emerging high burden 7, Increasing burden 18, Declining burden 21, Stable / lower burden 9; agreement with primary rules across threshold sets: median 88%, min 75%.
+- Model used for 2027 (rule fixed in advance): Seasonal naive. WAPE h5-16 by model: Seasonal mean 0.65; Seasonal naive 1.13; Random forest 1.63; XGBoost 1.80; XGBoost + climatological env 1.93; LightGBM + climatological env + satellite 1.93; XGBoost + climatological env + satellite 1.95; LightGBM 2.10; NB regression 14.10.
+- Rolling-origin top-quartile hotspot F1 (mean over 18 origins): LightGBM 0.70; LightGBM + climatological env + satellite 0.72; NB regression 0.69; Persistence ranking 0.75; Random forest 0.65; Seasonal mean 0.68; Seasonal naive 0.76; XGBoost 0.71; XGBoost + climatological env 0.70; XGBoost + climatological env + satellite 0.71.
+- 2027 national forecast total 107,231 admissions (90% interval for individual months is wide; peak month 11); 1 of 64 districts have a rank determined within 5 places.
+- 2027 top-quartile candidates (P>=0.5): Dhaka, Chittagong, Gazipur, Barguna, Mymensingh, Patuakhali, Khulna, Barisal, Comilla, Pirojpur, Narayanganj, Manikganj, Cox's Bazar, Jhalokati.
+- Environmental inputs for 2027: none observed beyond the origin; only climatology of earlier years was permitted and these variants were compared in the backtest (T09, T09c).
+
+LIMITATIONS
+- 4 outcome years incl. one record epidemic (2023); partial 2023-11 and unreported 2023-12; hospital-based counts; no population/area denominators; Dhaka definition unverifiable; imputed LST gaps (152 cells, causal); no polygons in sandbox run (spatial statistics skipped unless boundaries supplied); Scenario B not run.
+- Not a claim of Q1 readiness: contribution depends on the out-of-sample evidence and robustness above, which are reported as obtained.
+Outputs written to /mnt/user-data/outputs/Dengue_Research_Outputs
+Figures      64 files
+Tables       58 files
+Models       13 files
+Predictions  16 files
+Diagnostics  3 files
+Logs         5 files
+Outcome period verified from data (2022-2026 only)     True
+No fabricated data / boundaries / references           True
+Dengue zeros vs unreported vs partial kept distinct    True
+Leakage unit test passed                               True
+Chronological splits only (no random split)            True
+Hyperparameters tuned on validation block only         True
+Future environment never used (Scenario A only)        True
+All fits converged                                     True
+Original workbook unmodified                           True
+Spatial analysis executed                              True
+                                          figure  text_objects  overlapping_text_pairs examples
+                         Fig1_research_framework             9                       0         
+                 FigS1_data_coverage_missingness            92                       0         
+                   Fig3_dengue_temporal_dynamics            64                       0         
+              Fig5_environmental_characteristics            93                       0         
+              Fig6_correlation_and_lag_structure           122                       0         
+   Fig2_Fig4_study_area_and_spatial_distribution            15                       0         
+               Fig7_distributed_lag_associations           111                       0         
+                FigS3_model_comparison_NDVI_NDWI            45                       0         
+           Fig7b_heterogeneity_by_district_class            64                       0         
+                      FigS2_residual_diagnostics            38                       0         
+                 FigS6_model_interpretation_shap            38                       0         
+     FigS4_short_horizon_forecasting_performance           132                       0         
+          FigS5_short_horizon_forecast_intervals            58                       0         
+                  Fig5b_lag_response_fingerprint            64                       0         
+     Fig8_hotspot_classification_and_transitions            71                       0         
+     Fig9_rolling_origin_forecasting_performance            56                       0         
+      Fig10_forecast_2027_monthly_with_intervals            67                       0         
+Fig11_forecast_uncertainty_and_ranking_stability            56                       0         
+            Fig12_observed_vs_predicted_hotspots            45                       0         
+          Fig8b_hotspot_maps_historical_and_2027            22                       0         
+         Fig4b_burden_maps_2025_vs_2027_forecast            16                       0         
+
+figures with overlapping text pairs: 0 of 21
+                                                file  width_px  height_px  dpi_x  dpi_y  width_cm_at_dpi
+      Fig10_forecast_2027_monthly_with_intervals.png      3787       2387    600    600             16.0
+Fig11_forecast_uncertainty_and_ranking_stability.png      3969       2458    600    600             16.8
+            Fig12_observed_vs_predicted_hotspots.png      3837       1841    600    600             16.2
+                         Fig1_research_framework.png      3470       1552    600    600             14.7
+   Fig2_Fig4_study_area_and_spatial_distribution.png      3387       1889    600    600             14.3
+                   Fig3_dengue_temporal_dynamics.png      3782       1758    600    600             16.0
+         Fig4b_burden_maps_2025_vs_2027_forecast.png      2625       2028    600    600             11.1
+              Fig5_environmental_characteristics.png      3799       2240    600    600             16.1
+                  Fig5b_lag_response_fingerprint.png      3180       1876    600    600             13.5
+              Fig6_correlation_and_lag_structure.png      4164       2102    600    600             17.6
+               Fig7_distributed_lag_associations.png      3736       3303    600    600             15.8
+           Fig7b_heterogeneity_by_district_class.png      3700       2471    600    600             15.7
+     Fig8_hotspot_classification_and_transitions.png      3907       2102    600    600             16.5
+          Fig8b_hotspot_maps_historical_and_2027.png      3526       2080    600    600             14.9
+     Fig9_rolling_origin_forecasting_performance.png      3757       2009    600    600             15.9
+                 FigS1_data_coverage_missingness.png      3998       4171    600    600             16.9
+                      FigS2_residual_diagnostics.png      3720       1547    600    600             15.7
+                FigS3_model_comparison_NDVI_NDWI.png      3776       1664    600    600             16.0
+     FigS4_short_horizon_forecasting_performance.png      3743       3488    600    600             15.8
+          FigS5_short_horizon_forecast_intervals.png      3775       2341    600    600             16.0
+                 FigS6_model_interpretation_shap.png      4198       1778    600    600             17.8
+All 21 PNG figures are 600 dpi (PDF/SVG are vector).

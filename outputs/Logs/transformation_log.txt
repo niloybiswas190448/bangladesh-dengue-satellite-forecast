@@ -1,0 +1,17 @@
+transformation_or_decision
+[crosswalk] 66 reporting names -> 64 districts; 12 renamed
+[harmonise] Dhaka 2025: 12 district-months built from city + non-city rows
+[harmonise] partial reporting periods flagged: 2023-11 (to 25-Nov)
+[harmonise] unreported months inside the span (all districts): 2023-12 -> kept as NaN, not zero
+[env] causal climatology imputation applied (earlier years only); cells flagged *_imputed
+[coverage] Dengue outcome sheets exist ONLY for 2022-01..2026-08; 2019-2021 have environment but NO dengue outcome. The proposed 2019-2025 panel cannot be built; 2019-2021 environment is used solely as lag history.
+[sample] primary inference panel: 2022-01..2025-12 with complete months only = 2,944 district-months (64 districts x 46 months; 2023-11 partial and 2023-12 unreported excluded).
+[sample] 2026 external period: Jan-Aug 2026 (512 district-months); Sep-Oct 2026 have environment but no dengue outcome.
+[forecast h=1] candidate rows 3,520; complete-case rows kept 2,368; dropped (missing lag/target/gap months or outside split) 1,152
+[forecast h=2] candidate rows 3,456; complete-case rows kept 2,304; dropped (missing lag/target/gap months or outside split) 1,152
+[forecast h=3] candidate rows 3,392; complete-case rows kept 2,304; dropped (missing lag/target/gap months or outside split) 1,088
+[leakage test] features identical when all post-origin data are deleted (max |diff| = 0.0); PASSED
+[leakage test] chronological ordering of train < validation < test < external target months verified for all horizons
+[leakage test] long-horizon features identical when all post-origin data are deleted (max |diff| = 1.8e-15, floating-point summation order only); PASSED
+[selection] model used for 2027 forecasts: Seasonal naive
+[forecast] rows involving unreported/partial months (2023-11, 2023-12) are excluded from training; never zero-filled

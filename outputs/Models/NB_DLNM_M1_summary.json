@@ -1,0 +1,16 @@
+{
+ "label": "M1 rain+LST",
+ "vars": [
+  "Rainfall_mm",
+  "LST_C"
+ ],
+ "exp_df": 2,
+ "lag_df": 3,
+ "L": 4,
+ "alpha": 1.1267873755606166,
+ "logLik": -10516.884965500529,
+ "AIC": 21217.769931001058,
+ "BIC": 21768.622183147145,
+ "N": 2944,
+ "converged": true
+}

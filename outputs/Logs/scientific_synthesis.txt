@@ -1,0 +1,44 @@
+DATA & DESIGN
+- Dengue outcome exists for 2022-01..2026-08 only; no 2019-2021 outcome. Primary panel: 2,944 district-months (2022-2025, complete months). 2026 Jan-Aug used only for external evaluation.
+- Outcome = hospital-admitted patients by reporting district (not population incidence); no denominators in workbook; Dhaka 2025 city+non-city rows were summed.
+
+STUDY 1 - EXPLANATORY (ecological, not causal)
+- M2 vs M1: add NDVI: in-sample LR chi2=47.5 (df 6); cluster-robust Wald p=0.00041 (Holm 0.00041).
+- M3 vs M1: add NDWI: in-sample LR chi2=77.3 (df 6); cluster-robust Wald p=1.1e-12 (Holm 3.4e-12).
+- M4 vs M1: add NDVI+NDWI: in-sample LR chi2=112.5 (df 12); cluster-robust Wald p=1.5e-20 (Holm 7.7e-20).
+- Information criteria vs M1 (negative = better): M2: dAIC -35, dBIC 0; M3: dAIC -65, dBIC -29; M4: dAIC -89, dBIC -17; M5: dAIC -226, dBIC -82.
+- Chronological out-of-sample NB-deviance gain vs M1 (positive = better; 95% CI): M0: 9.81 (6.82 to 13.07); M2: -0.06 (-1.33 to 1.12); M3: 3.74 (2.19 to 5.98); M4: 2.59 (0.92 to 5.01); M5: 3.97 (1.38 to 7.03).
+- Controls-only model M0 OUT-PERFORMS rain+LST (M1) out of sample: the flexible environmental DLNMs fit in-sample but do not generalise to the next year's district-month pattern.
+- Model 5 cumulative RR (0-4 months), vs median: NDVI P90 0.65 (0.34-1.25); NDVI P10 1.88 (0.98-3.62); NDWI P90 0.30 (0.12-0.78); NDWI P10 1.32 (0.58-3.00).
+- Robustness (T08): NDWI P90-vs-median cumulative RR ranges 0.04-0.91, NDVI 0.09-1.97 across 13 specifications; direction is not stable across temporal-control choices, so magnitudes should not be interpreted.
+- Class heterogeneity (exploratory, outcome-defined classes): equality Wald p = NDVI 0.000771, NDWI 0.000571.
+- Residual lag-1 autocorrelation in Model 5 = 0.44: lagged environment does not capture outbreak dynamics.
+
+STUDY 2 - FORECASTING (Scenario A, chronological)
+- 2025 test, h=1: best WAPE Transformer 0.40 | seasonal naive 0.59 | Transformer 0.40, LSTM 0.40
+- 2025 test, h=2: best WAPE Seasonal naive 0.59 | seasonal naive 0.59 | LSTM 0.66, Transformer 0.81
+- 2025 test, h=3: best WAPE Seasonal naive 0.59 | seasonal naive 0.59 | LSTM 1.14, Transformer 1.31
+- 2026 external, h=1: best WAPE Transformer 0.40 | seasonal naive 0.77 | Transformer 0.40, LSTM 0.47
+- 2026 external, h=2: best WAPE XGBoost 0.52 | seasonal naive 0.77 | Transformer 0.63, LSTM 0.87
+- 2026 external, h=3: best WAPE Seasonal mean 0.60 | seasonal naive 0.77 | Transformer 0.77, LSTM 1.02
+- Satellite features in XGBoost (WAPE difference vs climate-only; negative = satellite better; CI): test h1 -0.004 (-0.029,+0.014); test h2 -0.011 (-0.059,+0.053); test h3 -0.208 (-0.418,-0.079); exte h1 +0.002 (-0.039,+0.051); exte h2 -0.013 (-0.088,+0.071); exte h3 -0.055 (-0.101,-0.017).
+- Importance by feature group (XGBoost h=1): Dengue history 45%, Calendar 23%, Rainfall/LST 21%, NDVI/NDWI/NDBI 8%, Static density 2% (predictive, not causal).
+- Deep models are NOT declared superior: compare them with Random forest / XGBoost / seasonal baselines per horizon and block above; with ~800 training rows per horizon and two outbreak seasons, results for LSTM/Transformer are exploratory and unstable across horizons and blocks.
+
+COUNT-MODEL FAMILY (T07e)
+- Poisson, distributed-lag (PPML, cluster-robust): AIC 161066, BIC 161755, NDVI Wald p=6.5e-07, NDWI Wald p=2.2e-30
+- NB, no lags, linear current-month exposures: AIC 21537, BIC 22040, NDVI Wald p=0.077, NDWI Wald p=0.028
+- NB, no lags, spline current-month exposures: AIC 21457, BIC 22008, NDVI Wald p=0.00012, NDWI Wald p=0.03
+- NB distributed-lag (Model 5): AIC 20992, BIC 21687, NDVI Wald p=7e-07, NDWI Wald p=1.3e-15
+
+HOTSPOTS AND 2027 FORECAST (model-generated; no 2027 truth exists)
+- Historical classes (observed 2022/2025 shares): Persistent high burden 9, Emerging high burden 7, Increasing burden 18, Declining burden 21, Stable / lower burden 9; agreement with primary rules across threshold sets: median 88%, min 75%.
+- Model used for 2027 (rule fixed in advance): Seasonal naive. WAPE h5-16 by model: Seasonal mean 0.65; Seasonal naive 1.13; Random forest 1.63; XGBoost 1.80; XGBoost + climatological env 1.93; LightGBM + climatological env + satellite 1.93; XGBoost + climatological env + satellite 1.95; LightGBM 2.10; NB regression 14.10.
+- Rolling-origin top-quartile hotspot F1 (mean over 18 origins): LightGBM 0.70; LightGBM + climatological env + satellite 0.72; NB regression 0.69; Persistence ranking 0.75; Random forest 0.65; Seasonal mean 0.68; Seasonal naive 0.76; XGBoost 0.71; XGBoost + climatological env 0.70; XGBoost + climatological env + satellite 0.71.
+- 2027 national forecast total 107,231 admissions (90% interval for individual months is wide; peak month 11); 1 of 64 districts have a rank determined within 5 places.
+- 2027 top-quartile candidates (P>=0.5): Dhaka, Chittagong, Gazipur, Barguna, Mymensingh, Patuakhali, Khulna, Barisal, Comilla, Pirojpur, Narayanganj, Manikganj, Cox's Bazar, Jhalokati.
+- Environmental inputs for 2027: none observed beyond the origin; only climatology of earlier years was permitted and these variants were compared in the backtest (T09, T09c).
+
+LIMITATIONS
+- 4 outcome years incl. one record epidemic (2023); partial 2023-11 and unreported 2023-12; hospital-based counts; no population/area denominators; Dhaka definition unverifiable; imputed LST gaps (152 cells, causal); no polygons in sandbox run (spatial statistics skipped unless boundaries supplied); Scenario B not run.
+- Not a claim of Q1 readiness: contribution depends on the out-of-sample evidence and robustness above, which are reported as obtained.

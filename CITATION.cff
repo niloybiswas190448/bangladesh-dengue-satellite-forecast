@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use these data or this code, please cite the article and this repository."
+title: "Significant lagged satellite associations do not guarantee forecast skill: an association-versus-prediction test for district-level dengue in Bangladesh"
+type: software
+authors:
+  - family-names: Biswas
+    given-names: Niloy
+    affiliation: "Urban and Rural Planning Discipline, Khulna University, Khulna 9208, Bangladesh"
+    email: niloyurp48@gmail.com
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-02"
+repository-code: "https://github.com/niloybiswas190448/bangladesh-dengue-satellite-forecast"
+keywords:
+  - dengue
+  - remote sensing
+  - distributed lag non-linear model
+  - forecasting
+  - Bangladesh
+preferred-citation:
+  type: article
+  title: "Significant lagged satellite associations do not guarantee forecast skill: an association-versus-prediction test for district-level dengue in Bangladesh"
+  authors:
+    - family-names: Biswas
+      given-names: Niloy
+      affiliation: "Urban and Rural Planning Discipline, Khulna University, Khulna 9208, Bangladesh"
+  journal: "Science of the Total Environment"
+  status: submitted

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+Dengue_Research_Outputs/
+boundaries/*.geojson
+boundaries/*.shp
+*.zip

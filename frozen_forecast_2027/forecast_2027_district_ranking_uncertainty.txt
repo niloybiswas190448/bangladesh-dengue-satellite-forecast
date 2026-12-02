@@ -1,0 +1,65 @@
+District	Predicted_2027_total	Draw_median	Draw_lo5	Draw_hi95	Rank_point	Rank_median	Rank_lo5	Rank_hi95	P_top_quartile	Rank_interval_width	Rank_definitive	P_share_up_25pct	P_share_down_20pct	Historical_Class	Forecast_2027_Class	Risk_Category
+Dhaka	33882.0	32410.821	9340.147	108409.742	1	1.0	1.0	2.0	1.0	1.0	True	0.917	0.04	Persistent high burden	Persistent high burden	Persistent high burden
+Chittagong	5138.0	4755.101	1406.408	16019.651	2	5.0	2.0	20.0	0.919	18.0	False	0.619	0.135	Persistent high burden	Persistent high burden	Persistent high burden
+Gazipur	4914.0	4683.894	1354.008	15724.845	3	5.0	2.0	20.0	0.919	18.0	False	0.119	0.722	Persistent high burden	Persistent high burden	Persistent high burden
+Barguna	4473.0	4240.796	1226.844	14313.838	4	6.0	2.0	22.0	0.906	20.0	False	0.203	0.528	Persistent high burden	Persistent high burden	Persistent high burden
+Mymensingh	4110.0	3913.682	1132.355	13152.397	5	7.0	2.0	24.0	0.896	22.0	False	0.291	0.383	Persistent high burden	Persistent high burden	Persistent high burden
+Patuakhali	3912.0	3676.605	1077.768	12197.639	6	7.0	2.0	25.0	0.897	23.0	False	0.398	0.293	Emerging high burden	Emerging high burden	Emerging high burden
+Khulna	3846.0	3658.786	1054.77	12246.6	7	7.0	2.0	26.0	0.888	24.0	False	0.052	0.776	Declining burden	Emerging high burden	Emerging high burden
+Barisal	3272.0	3075.105	895.37	10202.462	8	9.0	2.0	29.0	0.864	27.0	False	0.172	0.604	Persistent high burden	Persistent high burden	Persistent high burden
+Comilla	2749.0	2544.102	752.137	8797.794	9	11.0	3.0	32.0	0.806	29.0	False	0.245	0.445	Emerging high burden	Emerging high burden	Emerging high burden
+Pirojpur	2728.0	2586.363	746.208	8687.251	10	11.0	3.0	32.0	0.806	29.0	False	0.177	0.655	Persistent high burden	Persistent high burden	Persistent high burden
+Narayanganj	2446.0	2318.999	665.924	7627.436	11	12.0	3.0	35.0	0.77	32.0	False	0.299	0.381	Persistent high burden	Persistent high burden	Persistent high burden
+Manikganj	2348.0	2226.085	642.316	7477.454	12	12.0	3.0	35.0	0.748	32.0	False	0.131	0.716	Emerging high burden	Emerging high burden	Emerging high burden
+Cox's Bazar	2071.0	1916.607	570.226	7440.437	13	14.0	3.0	37.0	0.665	34.0	False	0.131	0.576	Persistent high burden	Persistent high burden	Persistent high burden
+Jhalokati	1954.0	1818.571	534.412	5673.311	14	15.0	4.0	38.0	0.61	34.0	False	0.45	0.266	Increasing burden	Emerging high burden	Emerging high burden
+Tangail	1608.0	1511.207	439.654	5015.001	15	18.0	5.0	43.0	0.442	38.0	False	0.054	0.888	Emerging high burden	Declining burden	Declining burden
+Narsingdi	1532.0	1417.778	418.84	4903.928	16	18.0	5.0	44.0	0.393	39.0	False	0.568	0.166	Increasing burden	Stable / lower burden	Stable / lower burden
+Chandpur	1519.0	1417.46	417.951	4410.741	17	19.0	5.0	43.0	0.383	38.0	False	0.387	0.328	Emerging high burden	Stable / lower burden	Stable / lower burden
+Jessore	1416.0	1317.197	387.071	4534.458	18	20.0	5.0	45.0	0.337	40.0	False	0.428	0.255	Declining burden	Stable / lower burden	Stable / lower burden
+Kishoreganj	1357.0	1262.927	374.097	4322.431	19	20.0	6.0	44.0	0.312	38.0	False	0.273	0.495	Emerging high burden	Stable / lower burden	Stable / lower burden
+Bagerhat	1313.0	1221.975	361.254	4095.349	20	21.0	6.0	45.0	0.277	39.0	False	0.425	0.304	Declining burden	Stable / lower burden	Stable / lower burden
+Sirajganj	1301.0	1203.306	357.946	4166.372	21	22.0	6.0	45.0	0.277	39.0	False	0.178	0.489	Increasing burden	Stable / lower burden	Stable / lower burden
+Bandarban	1245.0	1273.802	616.727	2708.576	22	20.0	10.0	36.0	0.281	26.0	False	0.237	0.482	Declining burden	Stable / lower burden	Stable / lower burden
+Rajshahi	1224.0	1249.533	560.003	2559.271	23	21.0	10.0	36.0	0.271	26.0	False	0.869	0.067	Declining burden	Increasing burden	Increasing burden
+Madaripur	1134.0	1172.196	553.228	2549.4	24	22.0	11.0	37.05	0.21	26.05	False	0.058	0.748	Declining burden	Stable / lower burden	Stable / lower burden
+Feni	997.0	1020.069	485.63	2169.27	25	25.0	12.0	40.0	0.136	28.0	False	0.333	0.407	Stable / lower burden	Stable / lower burden	Stable / lower burden
+Nawabganj	935.0	952.546	442.923	1951.088	26	26.0	13.0	41.0	0.106	28.0	False	0.358	0.363	Emerging high burden	Stable / lower burden	Stable / lower burden
+Bhola	914.0	935.151	432.963	2076.455	27	26.0	13.0	42.0	0.103	29.0	False	0.374	0.302	Stable / lower burden	Stable / lower burden	Stable / lower burden
+Bogra	776.0	792.605	367.513	1688.679	28	29.0	16.0	45.0	0.057	29.0	False	0.265	0.427	Declining burden	Stable / lower burden	Stable / lower burden
+Jamalpur	756.0	764.076	358.027	1645.187	29	30.0	16.0	45.0	0.056	29.0	False	0.223	0.565	Increasing burden	Stable / lower burden	Stable / lower burden
+Noakhali	696.0	710.528	339.35	1581.498	30	31.0	17.0	47.0	0.045	30.0	False	0.061	0.747	Increasing burden	Stable / lower burden	Stable / lower burden
+Shariatpur	686.0	701.88	313.62	1492.964	31	31.0	18.0	48.0	0.04	30.0	False	0.12	0.596	Increasing burden	Stable / lower burden	Stable / lower burden
+Munshiganj	652.0	659.828	308.703	1419.027	32	33.0	19.0	48.0	0.035	29.0	False	0.703	0.144	Declining burden	Stable / lower burden	Stable / lower burden
+Kushtia	640.0	646.839	303.011	1439.358	33	33.0	19.0	48.0	0.035	29.0	False	0.155	0.516	Declining burden	Stable / lower burden	Stable / lower burden
+Magura	574.0	584.779	256.552	1291.053	34	35.0	20.0	50.0	0.022	30.0	False	0.454	0.26	Declining burden	Stable / lower burden	Stable / lower burden
+Pabna	501.0	510.411	237.087	1127.019	35	38.0	23.0	52.0	0.012	29.0	False	0.2	0.553	Declining burden	Stable / lower burden	Stable / lower burden
+Rangpur	488.0	505.289	237.782	1109.246	36	38.0	23.0	52.0	0.011	29.0	False	0.435	0.294	Increasing burden	Stable / lower burden	Stable / lower burden
+Narail	481.0	498.041	219.495	1047.167	37	38.0	24.0	53.0	0.009	29.0	False	0.113	0.766	Declining burden	Stable / lower burden	Stable / lower burden
+Lakshmipur	480.0	488.322	227.127	1004.298	38	39.0	24.0	53.0	0.01	29.0	False	0.382	0.306	Declining burden	Stable / lower burden	Stable / lower burden
+Netrakona	416.0	423.817	196.433	936.019	39	41.0	26.0	54.0	0.003	28.0	False	0.578	0.194	Increasing burden	Stable / lower burden	Stable / lower burden
+Jhenaidah	387.0	393.713	183.019	842.752	40	43.0	28.0	55.0	0.001	27.0	False	0.331	0.406	Stable / lower burden	Stable / lower burden	Stable / lower burden
+Brahamanbaria	376.0	383.067	177.802	785.258	41	43.0	28.0	55.0	0.0	27.0	False	0.12	0.585	Increasing burden	Stable / lower burden	Stable / lower burden
+Sherpur	373.0	380.011	176.379	812.308	42	44.0	28.0	55.0	0.0	27.0	False	0.208	0.511	Stable / lower burden	Stable / lower burden	Stable / lower burden
+Khagrachhari	372.0	399.294	96.246	1812.013	43	42.0	16.0	59.0	0.055	43.0	False	0.202	0.544	Increasing burden	Stable / lower burden	Stable / lower burden
+Dinajpur	371.0	398.293	95.468	1807.152	44	42.0	15.0	59.0	0.055	44.0	False	0.464	0.262	Declining burden	Stable / lower burden	Stable / lower burden
+Satkhira	359.0	385.412	92.356	1746.058	45	43.0	17.0	59.0	0.049	42.0	False	0.169	0.503	Stable / lower burden	Stable / lower burden	Stable / lower burden
+Rajbari	354.0	380.045	91.553	1721.793	46	43.0	17.0	59.0	0.05	42.0	False	0.37	0.316	Declining burden	Stable / lower burden	Stable / lower burden
+Natore	343.0	366.381	84.256	1520.783	47	44.0	18.0	60.0	0.045	42.0	False	0.363	0.359	Stable / lower burden	Stable / lower burden	Stable / lower burden
+Faridpur	334.0	355.315	82.232	1627.309	48	44.0	17.0	60.0	0.049	43.0	False	0.428	0.272	Declining burden	Stable / lower burden	Stable / lower burden
+Naogaon	291.0	325.024	74.722	1566.93	49	46.0	18.0	60.0	0.042	42.0	False	0.052	0.789	Declining burden	Stable / lower burden	Stable / lower burden
+Nilphamari	275.0	293.759	70.817	1405.104	50	48.0	20.0	60.0	0.033	40.0	False	0.17	0.65	Increasing burden	Stable / lower burden	Stable / lower burden
+Meherpur	241.0	253.963	61.97	1318.193	51	50.0	20.95	61.0	0.025	40.05	False	0.36	0.32	Increasing burden	Stable / lower burden	Stable / lower burden
+Habiganj	211.0	229.01	53.976	1029.452	52	51.0	25.0	62.0	0.01	37.0	False	0.64	0.163	Increasing burden	Stable / lower burden	Stable / lower burden
+Gopalganj	202.0	219.245	49.436	897.029	53	52.0	28.0	62.0	0.007	34.0	False	0.585	0.192	Declining burden	Stable / lower burden	Stable / lower burden
+Rangamati	196.0	217.702	50.36	956.543	54	52.0	26.0	62.0	0.008	36.0	False	0.201	0.457	Stable / lower burden	Stable / lower burden	Stable / lower burden
+Sylhet	196.0	210.415	47.946	956.543	55	52.0	26.95	62.0	0.008	35.05	False	0.466	0.254	Declining burden	Stable / lower burden	Stable / lower burden
+Gaibandha	175.0	191.327	42.728	895.646	56	54.0	28.0	62.0	0.003	34.0	False	0.772	0.051	Stable / lower burden	Stable / lower burden	Stable / lower burden
+Lalmonirhat	156.0	165.153	39.714	798.849	57	55.0	29.95	62.0	0.001	32.05	False	0.254	0.524	Increasing burden	Stable / lower burden	Stable / lower burden
+Thakurgaon	110.0	119.43	27.785	538.529	58	58.0	37.0	63.0	0.0	26.0	False	0.199	0.464	Increasing burden	Stable / lower burden	Stable / lower burden
+Chuadanga	105.0	110.678	26.488	539.026	59	58.0	38.0	63.0	0.0	25.0	False	0.433	0.28	Increasing burden	Stable / lower burden	Stable / lower burden
+Kurigram	105.0	112.756	25.262	514.226	60	58.0	38.0	63.0	0.0	25.0	False	0.399	0.278	Stable / lower burden	Stable / lower burden	Stable / lower burden
+Panchagarh	70.0	76.587	19.815	343.559	61	60.0	47.0	64.0	0.0	17.0	False	0.807	0.101	Increasing burden	Increasing burden	Increasing burden
+Sunamganj	68.0	71.98	16.143	333.879	62	60.0	46.95	64.0	0.0	17.05	False	0.406	0.308	Increasing burden	Stable / lower burden	Stable / lower burden
+Joypurhat	44.0	47.823	10.669	228.256	63	62.0	52.0	64.0	0.0	12.0	False	0.168	0.61	Declining burden	Stable / lower burden	Stable / lower burden
+Maulvibazar	33.0	34.982	7.426	149.409	64	63.0	56.0	64.0	0.0	8.0	False	0.47	0.262	Declining burden	Stable / lower burden	Stable / lower burden

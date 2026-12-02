@@ -1,0 +1,57 @@
+Run started 2026-11-14T06:44:26.374947
+Input: /mnt/user-data/uploads/Research_On_Dengue.xlsx
+[extract] Dengue-2022: 64 reporting units x 12 months (2022-01 to 2022-12)
+[extract] Dengue-2023: 64 reporting units x 11 months (2023-01 to 2023-11)
+[extract] Dengue-2024: 64 reporting units x 12 months (2024-01 to 2024-12)
+[extract] Dengue-2025: 65 reporting units x 12 months (2025-01 to 2025-12)
+[extract] Dengue_2026: 64 reporting units x 8 months (2026-01 to 2026-08)
+[artefact] Dengue-2023!R5C14=274 (outside month columns; ignored)
+[crosswalk] 66 reporting names -> 64 districts; 12 renamed
+[harmonise] Dhaka 2025: 12 district-months built from city + non-city rows
+[harmonise] partial reporting periods flagged: 2023-11 (to 25-Nov)
+[harmonise] unreported months inside the span (all districts): 2023-12 -> kept as NaN, not zero
+[env] LST missing in 152 district-months, all in months [np.int64(6), np.int64(7), np.int64(8), np.int64(9)] (monsoon cloud cover pattern); 2026-10 rainfall/NDVI are missing for all districts (no dengue outcome that month).
+[env] causal climatology imputation applied (earlier years only); cells flagged *_imputed
+[figure QC] Fig1_research_framework: 0 overlapping text pair(s) after automatic layout repair
+[coverage] Dengue outcome sheets exist ONLY for 2022-01..2026-08; 2019-2021 have environment but NO dengue outcome. The proposed 2019-2025 panel cannot be built; 2019-2021 environment is used solely as lag history.
+[sample] primary inference panel: 2022-01..2025-12 with complete months only = 2,944 district-months (64 districts x 46 months; 2023-11 partial and 2023-12 unreported excluded).
+[sample] 2026 external period: Jan-Aug 2026 (512 district-months); Sep-Oct 2026 have environment but no dengue outcome.
+[figure QC] FigS1_data_coverage_missingness: 0 overlapping text pair(s) after automatic layout repair
+[classes] endemic=16, emerging=13, other=35
+[figure QC] Fig3_dengue_temporal_dynamics: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig5_environmental_characteristics: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig6_correlation_and_lag_structure: 0 overlapping text pair(s) after automatic layout repair
+[spatial] boundaries: OK - user file /mnt/user-data/outputs/bangladesh_adm2_districts_gadm41_simplified.geojson
+[spatial] Global Moran's I (log total admissions, KNN-5) = 0.421, pseudo-p = 0.001
+[figure QC] Fig2_Fig4_study_area_and_spatial_distribution: 0 overlapping text pair(s) after automatic layout repair
+[M5] best-supported specification by BIC: exposure df=3, lag df=3
+[figure QC] Fig7_distributed_lag_associations: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] FigS3_model_comparison_NDVI_NDWI: 0 overlapping text pair(s) after automatic layout repair
+[robust] exposure-response magnitudes for NDVI/NDWI should be read across rows; see T08.
+[figure QC] Fig7b_heterogeneity_by_district_class: 0 overlapping text pair(s) after automatic layout repair
+[spatial] Moran's I of district-mean Model 5 residuals = -0.080 (pseudo-p 0.179)
+[figure QC] FigS2_residual_diagnostics: 0 overlapping text pair(s) after automatic layout repair
+[forecast h=1] candidate rows 3,520; complete-case rows kept 2,368; dropped (missing lag/target/gap months or outside split) 1,152
+[forecast h=2] candidate rows 3,456; complete-case rows kept 2,304; dropped (missing lag/target/gap months or outside split) 1,152
+[forecast h=3] candidate rows 3,392; complete-case rows kept 2,304; dropped (missing lag/target/gap months or outside split) 1,088
+[leakage test] features identical when all post-origin data are deleted (max |diff| = 0.0); PASSED
+[leakage test] chronological ordering of train < validation < test < external target months verified for all horizons
+[eval] high-transmission target months (training-period national total >= median): [6, 7, 8, 9, 10]
+[LSTM] window 6, epochs 24, validation RMSE(log1p) 1.311, 103s
+[LSTM (climate only)] window 6, epochs 15, validation RMSE(log1p) 1.259, 62s
+[Transformer] window 12, epochs 10, validation RMSE(log1p) 1.176, 132s
+[figure QC] FigS6_model_interpretation_shap: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] FigS4_short_horizon_forecasting_performance: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] FigS5_short_horizon_forecast_intervals: 0 overlapping text pair(s) after automatic layout repair
+[leakage test] long-horizon features identical when all post-origin data are deleted (max |diff| = 1.8e-15, floating-point summation order only); PASSED
+[selection] model used for 2027 forecasts: Seasonal naive
+[forecast] rows involving unreported/partial months (2023-11, 2023-12) are excluded from training; never zero-filled
+[forecast] population-standardised incidence NOT computed: the workbook has no district populations (only static density). Raw admissions (counts) are reported and labelled as such.
+[figure QC] Fig5b_lag_response_fingerprint: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig8_hotspot_classification_and_transitions: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig9_rolling_origin_forecasting_performance: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig10_forecast_2027_monthly_with_intervals: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig11_forecast_uncertainty_and_ranking_stability: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig12_observed_vs_predicted_hotspots: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig8b_hotspot_maps_historical_and_2027: 0 overlapping text pair(s) after automatic layout repair
+[figure QC] Fig4b_burden_maps_2025_vs_2027_forecast: 0 overlapping text pair(s) after automatic layout repair
