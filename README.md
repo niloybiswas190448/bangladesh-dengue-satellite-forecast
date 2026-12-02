@@ -1,6 +1,6 @@
 # Significant lagged satellite associations do not guarantee forecast skill: an association-versus-prediction test for district-level dengue in Bangladesh
 
-Data, code, outputs and a frozen prospective 2027 forecast for the study of lagged satellite-derived environmental indicators and monthly dengue hospital admissions in the 64 districts of Bangladesh (2022–2026).
+Data, code, outputs and a 2027 district outlook for the study of lagged satellite-derived environmental indicators and monthly dengue hospital admissions in the 64 districts of Bangladesh (2022–2026).
 
 **Author:** Niloy Biswas, Urban and Rural Planning Discipline, Khulna University, Khulna 9208, Bangladesh (niloyurp48@gmail.com)
 
@@ -13,9 +13,10 @@ Monthly DGHS dengue admissions for all 64 districts (January 2022 – August 202
 | `data/` | `Research_On_Dengue.xlsx`: the compiled district-month workbook (dengue admissions from DGHS press releases; satellite and climate indicators; population density) |
 | `code/` | `dengue_analysis.ipynb` (run this), `dengue_analysis.py` (same code as one script), `dengue_analysis_executed.ipynb` (with outputs); `supplementary/` scripts for three supplementary tables |
 | `outputs/` | Tables (.docx), Predictions, Models, Diagnostics, Logs and Figures exactly as produced by the run; `Supplementary_tables/` |
-| `frozen_forecast_2027/` | The 2027 outlook archived before any 2027 data existed, with checksums (see `FREEZE.md`) |
-| `figures_drawio/` | Editable draw.io sources of the analytical framework and graphical abstract |
-| `boundaries/` | How to obtain the GADM 4.1 district boundaries (not redistributed) |
+| `forecast_2027/` | Model-generated 2027 district outlook with checksums (see its `README.md`) |
+| `figures/` | Manuscript Figures 1–6 (600 dpi PNG and vector PDF) and the scripts that draw them from `outputs/` |
+| `figures_drawio/` | Editable draw.io sources of the analytical framework (Fig. 2) and graphical abstract |
+| `boundaries/` | How to obtain the GADM 4.1 district boundaries (not redistributed) and the Natural Earth layers used in the maps |
 
 ## Reproduce
 1. Python 3.12 with: numpy 2.5.4, pandas 3.0.6, scipy 1.18.1, statsmodels 0.15.0, matplotlib 3.11.2, geopandas 1.2.0, libpysal 4.15.1, esda 2.10.0, xgboost 3.4.1, lightgbm 4.7.0, shap 0.54.1, tensorflow 2.21.0, scikit-learn, openpyxl, python-docx (`pip install -r requirements.txt`).
