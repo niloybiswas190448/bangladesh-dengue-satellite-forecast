@@ -1,0 +1,7 @@
+Model,Exposures (exposure df),Parameters,AIC,BIC,ΔAIC vs M1,ΔBIC vs M1,Wald P vs M1,"Holdout deviance, fold A (2024)","Holdout deviance, fold B (2025)",Mean deviance gain vs M1 (95% CI)
+M0,None (fixed effects only),80,"21,540","22,019",+322.2,+250.4,–,19.61,8.80,9.81 (6.82 to 13.07)
+M1,"Rainfall, LST (2)",92,"21,218","21,769",0,0,Reference,34.56,13.46,Reference
+M2,+ NDVI (2),98,"21,182","21,769",−35.5,+0.4,4.1 × 10⁻⁴,32.69,15.46,−0.06 (−1.33 to 1.12)
+M3,+ NDWI (2),98,"21,152","21,739",−65.3,−29.4,1.1 × 10⁻¹²,26.67,13.87,3.74 (2.19 to 5.98)
+M4,"+ NDVI, NDWI (2)",104,"21,129","21,752",−88.5,−16.7,1.5 × 10⁻²⁰,26.92,15.93,2.59 (0.92 to 5.01)
+Model 5,"Rainfall, LST, NDVI, NDWI (3)",116,"20,992","21,687",−225.7,−82.0,–,21.59,18.49,3.97 (1.38 to 7.03)

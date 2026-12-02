@@ -1,0 +1,22 @@
+Panel A. Model (WAPE),"2025, 1 mo","2025, 2 mo","2025, 3 mo","2026, 1 mo","2026, 2 mo","2026, 3 mo"
+Seasonal naive,0.59,0.59,0.59,0.77,0.77,0.77
+Seasonal mean,0.64,0.64,0.64,0.60,0.60,0.60
+NB regression,1.36,2.77,2.59,1.85,3.56,1.47
+Ridge,0.55,0.76,0.83,0.52,0.69,0.77
+"Ridge, past admissions only",0.52,0.76,0.83,0.38,0.73,0.76
+Random forest,0.49,0.62,0.79,0.48,0.63,0.69
+XGBoost,0.54,0.93,0.61,0.41,0.52,0.60
+"XGBoost, CHIRPS + LST only",0.54,0.95,0.82,0.40,0.54,0.66
+"XGBoost, past admissions only",0.66,1.03,1.02,0.42,0.46,0.59
+LSTM,0.40,0.66,1.14,0.47,0.87,1.02
+Transformer,0.40,0.81,1.31,0.40,0.63,0.77
+Panel B. Model,WAPE 1–4 mo,WAPE 5–8 mo,WAPE 9–12 mo,WAPE 13–16 mo,Hotspot F1,Spearman ρ
+Seasonal naive,1.56,0.87,0.62,1.91,0.76,0.85
+Seasonal mean,0.64,0.57,0.64,0.75,0.68,0.85
+Persistence ranking,–,–,–,–,0.75,0.84
+NB regression,7.77,9.88,3.69,29.01,0.69,0.79
+Random forest,2.60,1.76,0.77,2.23,0.65,0.76
+XGBoost,2.49,1.86,0.71,2.71,0.71,0.82
+LightGBM,2.73,2.34,0.74,3.01,0.70,0.82
+XGBoost + clim. CHIRPS/LST + spectral indices,2.38,1.88,0.68,3.17,0.71,0.84
+LightGBM + clim. CHIRPS/LST + spectral indices,2.40,1.90,0.67,3.10,0.71,0.85

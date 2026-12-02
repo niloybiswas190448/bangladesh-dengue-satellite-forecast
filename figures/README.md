@@ -5,11 +5,15 @@ Figures 1–6 of the article as 600 dpi PNG and vector PDF, with the scripts tha
 | Figure | File | Script |
 |---|---|---|
 | 1. Study area and dengue admissions | `Fig1_study_area` | `scripts/make_fig1.py` |
-| 2. Analytical framework | `Fig2_framework` | `scripts/make_fig2.py` (writes `../figures_drawio/Fig2_framework.drawio`; export with draw.io) |
+| 2. Analytical framework | `Fig2_framework` | `scripts/make_fig2.py OUT.drawio` (writes the draw.io source, as in `../figures_drawio/Fig2_framework.drawio`; export with draw.io) |
 | 3. Distributed-lag associations (Model 5) | `Fig3_lag_associations` | `scripts/make_fig3.py` |
 | 4. In-sample vs held-out added value | `Fig4_added_value` | `scripts/make_fig4.py` |
-| 5. Rolling-origin forecast validation | `Fig5_forecast_validation` | `scripts/make_fig5.py` (uses `fig56_style.py`) |
-| 6. 2027 hotspot outlook | `Fig6_outlook_2027` | `scripts/make_fig6.py` (uses `fig56_style.py`) |
+| 5. Short-horizon forecasts and spectral-index ablation | `Fig5_short_horizon` | `scripts/make_fig5.py` |
+| 6. Rolling-origin forecast validation | `Fig6_forecast_validation` | `scripts/make_fig6.py` |
+| 7. 2027 hotspot outlook | `Fig7_outlook_2027` | `scripts/make_fig7.py` |
+| 8. 2027 admission volumes | `Fig8_outlook_volumes` | `scripts/make_fig8.py` |
+
+Scripts 5–8 share `scripts/fig56_style.py` (fonts, fixed model colours, table reader).
 
 Every plotted value is read from `outputs/` (Tables, Predictions, Diagnostics); nothing is typed in by hand.
 

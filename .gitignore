@@ -5,3 +5,6 @@ Dengue_Research_Outputs/
 boundaries/*.geojson
 boundaries/*.shp
 *.zip
+
+figures/scripts/_review/
+figures/fonts/*.ttf
